@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitHero เดโม</title>
+<meta name="claude:search" content="เดโมแอปออกกำลังกายที่ให้เลือกตัวละครที่ชอบ แล้วตัวละครจะทำท่าออกกำลังกายให้ดูและพาทำทีละท่า มีตัวจับเวลา หยุดพัก ข้ามท่า และหน้าสรุปผล หน้าตาเป็นแอปมือถือโทนเขียวอมฟ้ากับส้ม ตัวละครเป็นรูปคนเส้นขยับตามท่า คล้ายแอปฟิตเนสแบบ follow-along workout">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4f5f0,#0b1f1a);--app:light-dark(#fbfaf7,#13211d);--card:light-dark(#fff,#1b2c27);--ink:light-dark(#26221e,#eef3f1);--soft:light-dark(#5b5650,#a9b8b3);--line:light-dark(#e8e3da,#2c3f39);--teal:#12836b;--tealD:light-dark(#0b3d33,#bee6da);--coral:#f0653d;--coralD:#c94e2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.d{font-family:Prompt,Sarabun,sans-serif}
+button{font:inherit;font-family:Prompt,Sarabun,sans-serif;cursor:pointer;border:0;min-height:48px;border-radius:14px;padding:0 18px;font-weight:600;font-size:16px}
+button:focus-visible{outline:3px solid #1aa07d;outline-offset:2px}
+.pri{background:var(--teal);color:#fff}.acc{background:var(--coral);color:#fff}.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.gho{background:transparent;color:var(--soft);min-height:44px;padding:0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:24px 12px}
+.app{width:100%;max-width:420px;min-height:min(860px,calc(100vh - 48px));background:var(--app);border-radius:32px;box-shadow:0 20px 50px rgba(11,61,51,.18);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:480px){.wrap{padding:0}.app{border-radius:0;min-height:100vh;box-shadow:none}}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
+.streak{font-size:14px;color:var(--soft)}
+.scr{flex:1;display:flex;flex-direction:column;padding:16px 20px 24px;gap:16px}
+.scr h1{margin:0;font-size:28px;line-height:1.15;color:var(--tealD)}
+.scr p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 14px;background:var(--card);border:2px solid var(--line);border-radius:18px;color:var(--ink);min-height:0}
+.ch[aria-pressed=true]{border-color:var(--teal);background:light-dark(#f3fbf8,#16332b)}
+.ch svg{width:100%;max-width:120px;height:auto}
+.ch b{font-size:16px}.ch small{font-size:13px;color:var(--soft);font-family:Sarabun,sans-serif;font-weight:400}
+.sp{flex:1}
+.hero{border-radius:22px;display:flex;flex-direction:column;align-items:center;padding:8px 12px 16px;text-align:center}
+.hero svg{width:200px;height:auto}
+.hero h2{margin:0;font-size:22px}
+.list{display:flex;flex-direction:column;gap:8px}
+.mv{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:10px 14px;border:1px solid var(--line)}
+.mv .n{width:30px;height:30px;flex:none;border-radius:50%;background:light-dark(#e4f5f0,#16332b);color:var(--teal);display:grid;place-items:center;font-weight:600;font-size:14px}
+.mv div{flex:1;display:flex;flex-direction:column;line-height:1.3}.mv small{color:var(--soft);font-size:13px}
+.mv em{font-style:normal;font-weight:600;font-size:14px;color:var(--soft)}
+.bar{height:8px;border-radius:9px;background:var(--line)}.bar i{display:block;height:100%;border-radius:9px;background:var(--teal);transition:width .3s}
+.stage{border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0 10px}
+.stage svg{width:min(100%,260px);height:auto}
+.mvname{text-align:center;display:flex;flex-direction:column;gap:2px}
+.mvname h2{margin:0;font-size:26px;color:var(--tealD)}
+.big{font-family:Prompt,sans-serif;font-weight:700;font-size:60px;line-height:1;text-align:center}
+.lbl{text-align:center;color:var(--soft);font-size:14px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.ring{width:110px;height:110px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-family:Prompt,Sarabun,sans-serif;font-weight:700;font-size:40px}
+.pic{display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin-bottom:6px}.pic img,.hpic img,.istage>img{width:100%;height:100%;object-fit:cover;object-position:24% 16%;display:block}
+.hero.hasimg{padding:0 0 16px;overflow:hidden}.hpic{display:block;width:100%;height:300px;margin-bottom:10px}
+.istage{position:relative;height:330px;padding:0;overflow:hidden}.istage>img{position:absolute;inset:0}
+.mini{position:absolute;right:10px;bottom:10px;width:120px;border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.2)}.mini svg{display:block;width:100%;height:auto;color:#26221e}
+.trk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.trow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.trow b{font-size:18px;color:var(--tealD)}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.nx{background:transparent;box-shadow:inset 0 0 0 2px var(--coral)}
+.trk .row button{min-height:44px;font-size:15px}button:disabled{opacity:.55;cursor:default}
+.mvb{width:100%;text-align:start;font-family:Sarabun,sans-serif;font-weight:400;color:var(--ink);min-height:58px;padding:10px 14px}
+.mvb.ok{border-color:var(--teal);background:light-dark(#f3fbf8,#16332b)}.mvb.ok .n{background:var(--teal);color:#fff}.mvb.ok em{color:var(--teal)}
+.toast{background:var(--teal);color:#fff;border-radius:14px;padding:12px 14px;font-weight:600;font-family:Prompt,Sarabun,sans-serif}
+.stepper{display:flex;gap:8px}.stepper button{flex:none;width:56px;padding:0;font-size:24px}
+.stepper input{flex:1;width:0;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--app);color:var(--ink);font:600 24px Prompt,sans-serif;text-align:center}
+.stepper input:focus-visible{outline:3px solid #1aa07d;outline-offset:1px}
+.gstage{width:min(100%,calc(min(400px,50vh)*var(--ar)));aspect-ratio:var(--ar);margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(11,61,51,.15)}.gstage img{height:100%;width:100%;object-fit:cover;display:block}
+.note{font-size:13px;color:var(--soft);text-align:center}
+</style>
+<div class="wrap"><main class="app" aria-live="polite">
+<div class="top"><div class="logo d"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></i>FitHero</div><span class="streak" id="streak"></span></div>
+<div id="view" class="scr"><h1>กำลังโหลด…</h1></div>
+</main></div>
+
+<style>
+.fig{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fig g,.fig{transform-box:view-box}
+.aL,.aR{transform-origin:100px 82px}.lL,.lR{transform-origin:100px 140px}.up{transform-origin:100px 140px}.body{transform-origin:100px 215px}
+.horiz{transform-origin:100px 140px;transform:translate(22px,52px) rotate(-70deg)}
+.aL{transform:rotate(14deg)}.aR{transform:rotate(-14deg)}.lL{transform:rotate(7deg)}.lR{transform:rotate(-7deg)}
+.paused *{animation-play-state:paused!important}
+/* jumping jack */
+.t-jack .aL{animation:jaL .7s ease-in-out infinite}.t-jack .aR{animation:jaR .7s ease-in-out infinite}.t-jack .lL{animation:jlL .7s ease-in-out infinite}.t-jack .lR{animation:jlR .7s ease-in-out infinite}.t-jack .body{animation:hop .7s ease-in-out infinite}
+@keyframes jaL{50%{transform:rotate(160deg)}}@keyframes jaR{50%{transform:rotate(-160deg)}}@keyframes jlL{50%{transform:rotate(24deg)}}@keyframes jlR{50%{transform:rotate(-24deg)}}
+@keyframes hop{50%{transform:translateY(-10px)}}
+/* high knees */
+.t-knees .lL{animation:kL .5s ease-in-out infinite}.t-knees .lR{animation:kL .5s ease-in-out infinite .25s}.t-knees .aL{animation:swL .5s ease-in-out infinite}.t-knees .aR{animation:swR .5s ease-in-out infinite}
+@keyframes kL{0%,100%{transform:rotate(4deg) scaleY(1)}50%{transform:rotate(4deg) scaleY(.5)}}
+@keyframes swL{50%{transform:rotate(60deg)}}@keyframes swR{50%{transform:rotate(-60deg)}}
+/* squat */
+.t-squat .up{animation:sqU 1.4s ease-in-out infinite}.t-squat .lL{animation:sqL 1.4s ease-in-out infinite}.t-squat .lR{animation:sqR 1.4s ease-in-out infinite}.t-squat .aL{animation:sqA 1.4s ease-in-out infinite}.t-squat .aR{animation:sqB 1.4s ease-in-out infinite}
+@keyframes sqU{50%{transform:translateY(26px)}}@keyframes sqL{50%{transform:translateY(26px) rotate(34deg) scaleY(.75)}}@keyframes sqR{50%{transform:translateY(26px) rotate(-34deg) scaleY(.75)}}
+@keyframes sqA{50%{transform:rotate(80deg)}}@keyframes sqB{50%{transform:rotate(-80deg)}}
+.t-jump .body{animation:hop2 1.2s ease-in-out infinite}@keyframes hop2{0%,30%{transform:translateY(0)}60%{transform:translateY(-34px)}}
+/* lunge / skate */
+.t-lunge .up{animation:sqU 1.6s ease-in-out infinite}.t-lunge .lL{animation:luL 1.6s ease-in-out infinite}.t-lunge .lR{animation:luR 1.6s ease-in-out infinite}
+@keyframes luL{50%{transform:translateY(26px) rotate(40deg) scaleY(.8)}}@keyframes luR{50%{transform:translateY(26px) rotate(-12deg) scaleY(.72)}}
+.t-skate .body{animation:sk 1s ease-in-out infinite}@keyframes sk{0%,100%{transform:translateX(-30px) rotate(-8deg)}50%{transform:translateX(30px) rotate(8deg)}}
+.t-skate .lL{animation:kL 1s ease-in-out infinite}.t-skate .lR{animation:kL 1s ease-in-out infinite .5s}
+/* arm circles */
+.t-circle .aL{animation:ciL 1s linear infinite}.t-circle .aR{animation:ciR 1s linear infinite}
+@keyframes ciL{from{transform:rotate(90deg)}to{transform:rotate(450deg)}}@keyframes ciR{from{transform:rotate(-90deg)}to{transform:rotate(-450deg)}}
+/* twist + side stretch */
+.t-twist .up{animation:tw 1s ease-in-out infinite}@keyframes tw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.t-twist .aL{transform:rotate(70deg)}.t-twist .aR{transform:rotate(-70deg)}
+.t-stretch .up{animation:st 2.4s ease-in-out infinite}.t-stretch .aR{transform:rotate(-172deg)}.t-stretch .aL{transform:rotate(20deg)}
+@keyframes st{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
+/* tree */
+.t-tree .aL{transform:rotate(172deg)}.t-tree .aR{transform:rotate(-172deg)}.t-tree .lR{transform:rotate(-50deg) scaleY(.55)}.t-tree .body{animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+/* breathe */
+.t-breathe .body{animation:br 4s ease-in-out infinite}.t-breathe .aL{animation:brL 4s ease-in-out infinite}.t-breathe .aR{animation:brR 4s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.04)}}@keyframes brL{50%{transform:rotate(120deg)}}@keyframes brR{50%{transform:rotate(-120deg)}}
+/* floor moves */
+.t-push .aL,.t-push .aR,.t-plank .aL,.t-plank .aR,.t-climb .aL,.t-climb .aR{transform:rotate(90deg)}
+.t-push .body{animation:pu 1.4s ease-in-out infinite}@keyframes pu{50%{transform:translateX(-12px)}}
+.t-push .aL,.t-push .aR{animation:pa 1.4s ease-in-out infinite}@keyframes pa{50%{transform:rotate(90deg) scaleY(.78)}}
+.t-plank .body{animation:pl 2s ease-in-out infinite}@keyframes pl{50%{transform:translateX(3px)}}
+.t-climb .lL{animation:kL .5s ease-in-out infinite}.t-climb .lR{animation:kL .5s ease-in-out infinite .25s}
+.flat{transform-origin:100px 140px;transform:translate(20px,62px) rotate(-90deg)}
+.t-bug .aR{transform:rotate(-90deg)}.t-bug .lL{transform:rotate(-80deg)}
+.t-bug .aL{animation:bA 1.6s ease-in-out infinite}.t-bug .lR{animation:bL 1.6s ease-in-out infinite}
+@keyframes bA{0%,100%{transform:rotate(-90deg)}50%{transform:rotate(-165deg)}}@keyframes bL{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(-12deg)}}
+.t-situp .lL,.t-situp .lR{transform:rotate(-40deg) scaleY(.8)}.t-situp .up{animation:su 1.4s ease-in-out infinite}.t-situp .aL{transform:rotate(150deg)}.t-situp .aR{transform:rotate(-150deg)}
+@keyframes su{50%{transform:rotate(70deg)}}
+.t-walk .lL{animation:wl 1s ease-in-out infinite}.t-walk .lR{animation:wl 1s ease-in-out infinite reverse}.t-walk .aL{animation:wl 1s ease-in-out infinite reverse}.t-walk .aR{animation:wl 1s ease-in-out infinite}
+@keyframes wl{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+.t-curl .aL{animation:cuL 1.4s ease-in-out infinite}.t-curl .aR{animation:cuR 1.4s ease-in-out infinite}
+@keyframes cuL{0%,100%{transform:rotate(18deg) scaleY(1)}50%{transform:rotate(30deg) scaleY(.5)}}@keyframes cuR{0%,100%{transform:rotate(-18deg) scaleY(1)}50%{transform:rotate(-30deg) scaleY(.5)}}
+.t-press .aL{animation:prL 1.6s ease-in-out infinite}.t-press .aR{animation:prR 1.6s ease-in-out infinite}
+@keyframes prL{0%,100%{transform:rotate(130deg) scaleY(.6)}50%{transform:rotate(172deg) scaleY(1)}}@keyframes prR{0%,100%{transform:rotate(-130deg) scaleY(.6)}50%{transform:rotate(-172deg) scaleY(1)}}
+.t-row .up{transform:translateY(14px) rotate(-28deg)}.t-row .lL{transform:translateY(14px) rotate(14deg) scaleY(.85)}.t-row .lR{transform:translateY(14px) rotate(-14deg) scaleY(.85)}
+.t-row .aL{animation:rw 1.4s ease-in-out infinite}.t-row .aR{animation:rw 1.4s ease-in-out infinite}
+@keyframes rw{0%,100%{transform:rotate(28deg) scaleY(1)}50%{transform:rotate(28deg) scaleY(.5)}}
+.t-cpress .lL{transform:rotate(-40deg) scaleY(.8)}.t-cpress .lR{transform:rotate(-50deg) scaleY(.8)}
+.t-cpress .aL,.t-cpress .aR{animation:cp 1.6s ease-in-out infinite}
+@keyframes cp{0%,100%{transform:rotate(-90deg) scaleY(.5)}50%{transform:rotate(-90deg) scaleY(1)}}
+.t-slow .body{animation:pu 3s ease-in-out infinite}.t-slow .aL,.t-slow .aR{transform:rotate(90deg)}
+</style>
+<script>
+{
+const C=[
+ {id:'hero',name:'Saitama Workout',days:100,img:'hero2.jpg',style:'โปรแกรม Saitama Workout',col:'#F0653D',tint:'light-dark(#FFF3EE,#3a2018)',pre:{t:'squat'},
+  note:'เน้นความแข็งแรง ความอดทน และการสร้างวินัย ไม่ต้องใช้อุปกรณ์ ฝึกที่บ้านได้ ควรมีวันพักจากการฝึกกล้ามเนื้อ ไม่จำเป็นต้องทำทุกวัน',
+  levels:{
+  beg:[{n:'วิดพื้น',b:'Push-up',img:'pushup.gif',r:10,t:'push',h:1,tip:'ถ้ายังหนักไป เริ่มจากวิดพื้นกับกำแพงก่อนได้ ถ้าข้อมือรับแรงได้โดยไม่เจ็บ'},
+   {n:'ซิตอัป',b:'Sit-up',img:'situp.gif',r:10,t:'situp',h:2,tip:'งอเข่า ใช้แรงหน้าท้องยกตัว ไม่ดึงคอ ถ้ายังไม่ไหว เปลี่ยนเป็นท่าเดดบักแทนได้'},
+   {n:'สควอต',b:'Squat',img:'squat.gif',r:10,t:'squat',tip:'ดันสะโพกไปหลัง เข่าไม่เลยปลายเท้า'},
+   {n:'เดิน / วิ่งเบาๆ',b:'Walk / Easy Run',img:'run.gif',d:'1 กม.',dv:1,e:720,t:'walk',tip:'เริ่มจากเดินเร็วสม่ำเสมอ ถ้าไหวจะวิ่งเหยาะๆ ก็ได้'}],
+  org:[{n:'วิดพื้น',b:'Push-up',img:'pushup.gif',r:100,t:'push',h:1,tip:'แบ่งเป็นเซ็ตได้ เช่น 10 เซ็ต เซ็ตละ 10 ครั้ง'},
+   {n:'ซิตอัป',b:'Sit-up',img:'situp.gif',r:100,t:'situp',h:2,tip:'งอเข่า ใช้แรงหน้าท้องยกตัว ไม่ดึงคอ'},
+   {n:'สควอต',b:'Squat',img:'squat.gif',r:100,t:'squat',tip:'ดันสะโพกไปหลัง เข่าไม่เลยปลายเท้า'},
+   {n:'วิ่ง',b:'Running',img:'run.gif',d:'10 กม.',dv:10,e:3600,t:'knees',tip:'คุมจังหวะให้หายใจได้ วิ่งสลับเดินได้'}]}},
+ {id:'mash',name:'Mash Workout',img:'mash.jpg',style:'Mash Workout',days:90,col:'#12836B',tint:'light-dark(#E4F5F0,#12302a)',pre:{t:'curl db'},
+  note:'เลือกดัมเบลน้ำหนักที่ทำครบ 10 ครั้งได้โดยท่าไม่เสีย ถ้าทำครบสบายๆ ค่อยเพิ่มน้ำหนัก',
+  moves:[
+  {n:'ดัมเบลเคิร์ล',b:'Dumbbell Curl',img:'curl.gif',ar:1,r:10,t:'curl db',tip:'ศอกแนบลำตัว ยกดัมเบลขึ้นหาไหล่ ลงช้าๆ'},
+  {n:'ยืดแขนข้ามลำตัว',b:'Cross-Body Stretch',img:'stretch.gif',ar:1,r:10,t:'stretch',tip:'ดึงแขนข้ามอกด้วยมืออีกข้าง ค้างไว้ แล้วสลับข้าง'},
+  {n:'กระโดดเชือก',b:'Jump Rope',img:'jumprope.gif',ar:1,r:10,t:'jack',tip:'กระโดดเบาๆ ด้วยปลายเท้า หมุนเชือกด้วยข้อมือ'},
+  {n:'เมาน์เทนไคลม์เบอร์',b:'Mountain Climber',img:'climber.gif',ar:1,r:10,t:'climb',h:1,tip:'อยู่ในท่าแพลงก์ สลับดึงเข่าเข้าหาอกเร็วๆ'},
+  {n:'สควอต',b:'Dumbbell Squat',img:'mash-squat.gif',ar:1,r:10,t:'squat',tip:'ถือดัมเบลข้างลำตัว ดันสะโพกไปหลัง เข่าไม่เลยปลายเท้า'}]},
+ {id:'robot',name:'หุ่นยนต์พลังงาน',style:'ทั้งตัว',col:'#2F6690',tint:'light-dark(#DCEAF6,#152636)',moves:[
+  {n:'ชาร์จแบตเตอรี่',b:'Mountain Climber',s:30,t:'climb',h:1,tip:'สลับเข่าเข้าหาอกเร็วๆ'},
+  {n:'ข้อต่อหมุน',b:'Arm Circles',r:20,t:'circle',tip:'หมุนแขนวงกว้าง ไปหน้า-หลัง'},
+  {n:'บิดเกียร์',b:'Standing Twist',r:16,t:'twist',tip:'บิดลำตัวซ้าย-ขวา สะโพกนิ่ง'},
+  {n:'ลงจอดนุ่มๆ',b:'Squat',r:12,t:'squat',tip:'ย่อช้าๆ หลังตรง'}]},
+ {id:'fairy',name:'ภูตแห่งป่า',style:'โยคะ',col:'#2B7A45',tint:'light-dark(#DFF3E6,#14301e)',moves:[
+  {n:'ต้นไม้ยืนเดี่ยว',b:'Tree Pose',s:30,t:'tree',tip:'วางเท้าแนบขาอีกข้าง มองจุดเดียว'},
+  {n:'ใบไม้ปลิว',b:'Side Stretch',r:8,t:'stretch',tip:'เอื้อมแขนข้ามศีรษะ เอียงตัวช้าๆ'},
+  {n:'สายลมพัดผ่าน',b:'Slow Plank Rock',s:30,t:'slow',h:1,tip:'โยกตัวหน้า-หลังช้าๆ ตามลมหายใจ'},
+  {n:'รากไม้หยั่งลึก',b:'หายใจลึก',s:30,t:'breathe',tip:'หายใจเข้า 4 จังหวะ ออก 6 จังหวะ'}]}
+];
+const REST=10;
+let S={scr:'pick',id:'hero',lv:'beg',i:0,left:0,run:false,rest:false};
+let done=0;try{done=+localStorage.getItem('fithero-done')||0}catch(e){}
+const $=id=>document.getElementById(id);
+const cur=()=>C.find(c=>c.id===S.id);
+const MV=c=>c.levels?c.levels[S.lv]:c.moves;
+const pic=(c,cls,alt)=>`<span class="${cls}"><img src="${c.img}" alt="${alt}"></span>`;
+const mem={};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function getDays(c){if(mem[c.id])return mem[c.id];let a=[];try{a=JSON.parse(localStorage.getItem('fithero-days-'+c.id))||[]}catch(e){}return mem[c.id]=a}
+function setDays(c,a){mem[c.id]=a;try{localStorage.setItem('fithero-days-'+c.id,JSON.stringify(a))}catch(e){}}
+function markToday(c){const a=getDays(c),t=today();if(a.includes(t))return false;setDays(c,[...a,t]);return true}
+function tracker(c){
+ const a=getDays(c),n=a.length,dt=a.includes(today()),T=c.days,full=n>=T;
+ const head=full?`ครบ ${T} วันแล้ว!`:dt?`วันที่ ${n} / ${T} สำเร็จแล้ว`:`วันนี้คือวันที่ ${n+1} / ${T}`;
+ const dots=Array.from({length:T},(_,i)=>`<i class="${i<n?'on':(!dt&&i===n?'nx':'')}"></i>`).join('');
+ return `<div class="trk"><div class="trow"><b class="d">${head}</b><span class="lbl">${dt?'วันนี้ทำแล้ว':'วันนี้ยังไม่ได้ทำ'}</span></div>
+ <div class="bar"><i style="width:${Math.min(100,n/T*100)}%"></i></div>
+ <div class="dots" role="img" aria-label="ทำแล้ว ${n} จาก ${T} วัน">${dots}</div>
+ <div class="row"><button class="sec" data-act="checkin" ${dt?'disabled':''}>${dt?'เช็คอินวันนี้แล้ว':'เช็คอินวันนี้เอง'}</button><button class="gho" data-act="reset">${S.confirm?'กดอีกครั้งเพื่อยืนยัน':'เริ่มนับใหม่'}</button></div></div>`;
+}
+const unit=m=>m.d?'กม.':m.s?'วินาที':'ครั้ง';
+const tgt=m=>m.dv??m.s??m.r;
+function getLog(c){const k='L'+c.id;if(mem[k])return mem[k];let o={};try{o=JSON.parse(localStorage.getItem('fithero-log-'+c.id))||{}}catch(e){}return mem[k]=o}
+function setLog(c,o){mem['L'+c.id]=o;try{localStorage.setItem('fithero-log-'+c.id,JSON.stringify(o))}catch(e){}}
+function logMove(c,i,val){const L=getLog(c),t=today();L[t]={...(L[t]||{}),[i]:val};setLog(c,L);return MV(c).every((_,k)=>L[t][k]!=null)&&markToday(c)?getDays(c).length:0}
+const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const gst=(m,alt)=>`<div class="gstage" style="--ar:${m.ar||0.6645}"><img src="${m.img}" alt="${alt}"></div>`;
+const amt=m=>m.d?m.d:m.s?m.s+' วินาที':m.r+' ครั้ง';
+
+function head(c){
+ const k=c.col;
+ if(c.id==='robot')return `<rect x="82" y="32" width="36" height="34" rx="6" stroke="${k}" stroke-width="7"/><line x1="100" y1="32" x2="100" y2="18" stroke="${k}" stroke-width="5"/><circle cx="100" cy="15" r="5" fill="${k}" stroke="none"/><circle cx="93" cy="48" r="3" fill="${k}" stroke="none"/><circle cx="107" cy="48" r="3" fill="${k}" stroke="none"/>`;
+ let h=`<circle cx="100" cy="50" r="17" stroke="${k}" stroke-width="7"/>`;
+ if(c.id==='ninja')h+=`<path d="M82 44h36M118 44l16-8M118 44l14 6" stroke="#26221e" stroke-width="5"/>`;
+ if(c.id==='knight')h+=`<path d="M80 50a20 20 0 0 1 40 0" stroke="#8A847C" stroke-width="9"/><path d="M100 26v-10" stroke="#C94E2C" stroke-width="6"/>`;
+ if(c.id==='fairy')h+=`<path d="M100 32c-12-14 4-26 16-22-2 12-8 18-16 22z" fill="#3FAE6B" stroke="none"/><path d="M100 96c-30-24-44 6-26 22M100 96c30-24 44 6 26 22" stroke="#3FAE6B" stroke-width="4" opacity=".7"/>`;
+ return h;
+}
+function fig(c,t,h,lbl){
+ const k=c.col,w=9,DB=t.includes('db')?'<rect x="88" y="131" width="24" height="9" rx="3" fill="#3a3a3a" stroke="none"/>':'';
+ return `<svg viewBox="0 0 200 240" role="img" aria-label="${lbl}"><line x1="20" y1="222" x2="180" y2="222" stroke="currentColor" stroke-opacity=".15" stroke-width="4" stroke-linecap="round"/>
+ <g class="fig t-${t}"><g class="${h===2?'flat':h?'horiz':''}"><g class="body"><g class="up">
+ <g class="aL"><line x1="100" y1="82" x2="100" y2="134" stroke="${k}" stroke-width="${w}"/>${DB}</g>
+ <g class="aR"><line x1="100" y1="82" x2="100" y2="134" stroke="${k}" stroke-width="${w}"/>${DB}</g>
+ <line x1="100" y1="70" x2="100" y2="140" stroke="${k}" stroke-width="${w+1}"/>${head(c)}</g>
+ <g class="lL"><line x1="100" y1="140" x2="100" y2="214" stroke="${k}" stroke-width="${w}"/></g>
+ <g class="lR"><line x1="100" y1="140" x2="100" y2="214" stroke="${k}" stroke-width="${w}"/></g>
+ </g></g></g></svg>`;
+}
+let lastScr='';
+function draw(){
+ if(S.scr!==lastScr){lastScr=S.scr;window.scrollTo(0,0)}
+ $('streak').textContent=done?`ออกกำลังกายแล้ว ${done} รอบ`:'';
+ const c=cur(),v=$('view');
+ if(S.scr==='pick'){
+  v.innerHTML=`<h1>เลือกฮีโร่ของคุณ</h1><p>แตะเลือกตัวละคร แล้วมันจะพาคุณทำท่าในสไตล์ของมัน</p>
+  <div class="grid">${C.map(x=>`<button class="ch" data-pick="${x.id}" aria-pressed="${x.id===S.id}">${x.img?pic(x,'pic',x.name):fig(x,(x.pre||MV(x)[0]).t,(x.pre||MV(x)[0]).h,x.name)}<b>${x.name}</b><small>${x.style}</small>${x.days?`<small>วันที่ ${Math.min(x.days,getDays(x).length+(getDays(x).includes(today())?0:1))} / ${x.days}</small>`:''}</button>`).join('')}</div>
+  <div class="sp"></div><button class="pri" data-go="plan">ดูท่าของ ${c.name}</button>`;
+ }else if(S.scr==='plan'){
+  const sec=MV(c).reduce((a,m)=>a+(m.s||m.e||m.r*3)+REST,0);
+  v.innerHTML=`<button class="gho" data-go="pick" style="align-self:flex-start">← เปลี่ยนตัวละคร</button>
+  <div class="hero ${c.img?'hasimg':''}" style="background:${c.tint}">${c.img?pic(c,'hpic',c.name):fig(c,(c.pre||MV(c)[0]).t,(c.pre||MV(c)[0]).h,c.name)}<h2>${c.name}</h2><span class="lbl">${c.style} · ${MV(c).length} ท่า · ประมาณ ${Math.max(1,Math.round(sec/60))} นาที</span></div>
+  ${c.levels?`<div class="row" role="group" aria-label="ระดับ"><button class="${S.lv==='beg'?'pri':'sec'}" data-lv="beg" aria-pressed="${S.lv==='beg'}">ระดับเริ่มต้น</button><button class="${S.lv==='org'?'pri':'sec'}" data-lv="org" aria-pressed="${S.lv==='org'}">ต้นฉบับ (×100)</button></div>`:''}
+  ${c.days?tracker(c):''}
+  ${S.msg?`<div class="toast" role="status">${S.msg}</div>`:''}
+  <p class="lbl" style="text-align:start;margin:0">แตะที่ท่าเพื่อดูตัวอย่างและบันทึกจำนวนที่ทำได้</p>
+  <div class="list">${MV(c).map((m,i)=>{const lv=(getLog(c)[today()]||{})[i];return `<button class="mv mvb ${lv!=null?'ok':''}" data-mv="${i}"><span class="n">${lv!=null?CHK:i+1}</span><div><b class="d">${m.n}</b><small>${m.b}</small></div><em>${lv!=null?'ทำแล้ว '+lv+' '+unit(m):amt(m)}</em><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="color:var(--soft);flex:none"><path d="M9 6l6 6-6 6"/></svg></button>`}).join('')}</div>
+  ${c.note?`<p class="note">${c.note}</p>`:''}<div class="sp"></div><button class="acc" data-act="start">เริ่มออกกำลังกาย</button>`;
+ }else if(S.scr==='move'){
+  const m=MV(c)[S.mi],v0=(getLog(c)[today()]||{})[S.mi];
+  v.innerHTML=`<button class="gho" data-go="plan" style="align-self:flex-start">← กลับไปรายการท่า</button>
+  ${m.img?gst(m,'ตัวอย่างท่า '+m.b):`<div class="stage" style="background:${c.tint}">${fig(c,m.t,m.h,'ตัวอย่างท่า '+m.b)}<span class="lbl">ตัวอย่างท่า ขยับตามได้เลย</span></div>`}
+  <div class="mvname"><span class="lbl">ท่าที่ ${S.mi+1} / ${MV(c).length}</span><h2>${m.n}</h2><span>${m.b}</span><span class="lbl">${m.tip}</span></div>
+  <div class="trk"><div class="trow"><b class="d">เป้าหมาย ${amt(m)}</b>${v0!=null?`<span class="lbl" style="color:var(--teal);font-weight:600">บันทึกแล้ว ${v0} ${unit(m)}</span>`:''}</div>
+  <label for="cnt" class="lbl" style="text-align:start">จำนวนที่ทำได้วันนี้ (${unit(m)})</label>
+  <div class="stepper"><button class="sec" data-act="dec" aria-label="ลดจำนวน">−</button><input id="cnt" type="number" inputmode="decimal" min="0" step="${m.dv?0.1:1}" value="${v0??tgt(m)}"><button class="sec" data-act="inc" aria-label="เพิ่มจำนวน">+</button></div></div>
+  <div class="sp"></div><button class="pri" data-act="logmv">${v0!=null?'อัปเดตจำนวนของวันนี้':'วันนี้ทำท่านี้แล้ว'}</button>`;
+ }else if(S.scr==='work'){
+  const m=MV(c)[S.i],last=S.i===MV(c).length-1,pct=((S.i+(S.rest?1:0))/MV(c).length*100).toFixed(0);
+  if(S.rest){
+   const nx=MV(c)[S.i+1];
+   v.innerHTML=`<div class="row" style="align-items:center"><button class="gho" data-act="quit" style="flex:none">ออก</button><span class="lbl" style="flex:1;text-align:end">พักก่อนท่าที่ ${S.i+2} / ${MV(c).length}</span></div>
+   <div class="bar"><i style="width:${pct}%"></i></div>
+   <div class="sp"></div><div class="ring" style="background:${c.tint};color:var(--tealD)">${S.left}</div>
+   <div class="mvname"><span class="lbl">พักหายใจ ท่าต่อไป</span><h2>${nx.n}</h2><span class="lbl">${nx.b} · ${amt(nx)}</span></div>
+   ${nx.img?`<div style="transform:scale(.8)">${gst(nx,'ตัวอย่างท่าต่อไป')}</div>`:`<div class="stage" style="background:${c.tint};transform:scale(.8)">${fig(c,nx.t,nx.h,'ตัวอย่างท่าต่อไป')}</div>`}
+   <div class="sp"></div><div class="row"><button class="sec" data-act="more">+10 วินาที</button><button class="pri" data-act="skiprest">ข้ามการพัก</button></div>`;
+   return;
+  }
+  const timed=!!m.s,paused=timed&&!S.run&&S.left>0;
+  v.innerHTML=`<div class="row" style="align-items:center"><button class="gho" data-act="quit" style="flex:none">ออก</button><span class="lbl" style="flex:1;text-align:end">ท่าที่ ${S.i+1} / ${MV(c).length}</span></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  ${m.img?gst(m,c.name+' ทำท่า '+m.b)+'<span class="lbl">ทำตามตัวอย่างได้เลย</span>':c.img?`<div class="stage istage ${paused?'paused':''}" style="background:${c.tint}"><img src="${c.img}" alt="${c.name}"><span class="mini">${fig(c,m.t,m.h,'ท่า '+m.b)}</span></div><span class="lbl">${c.name} พาทำ ดูท่าที่มุมขวาล่างแล้วขยับตามได้เลย</span>`:`<div class="stage ${paused?'paused':''}" style="background:${c.tint}">${fig(c,m.t,m.h,c.name+' กำลังทำท่า '+m.b)}<span class="lbl">${c.name} ทำให้ดู ขยับตามได้เลย</span></div>`}
+  <div class="mvname"><h2>${m.n}</h2><span>${m.b}</span><span class="lbl">${m.tip}</span></div>
+  <div class="big" id="big">${timed?(S.left>0?S.left:'ครบ!'):m.d?m.d:'×'+m.r}</div>
+  <div class="lbl">${timed?(S.left>0?(S.run?'วินาที':'หยุดพักอยู่'):'ครบเวลาแล้ว ไปท่าต่อไปได้'):m.d?'ทำครบระยะแล้วกดถัดไป':'ทำครบจำนวนครั้งแล้วกดถัดไป'}</div>
+  <div class="sp"></div>
+  <div class="row">${timed&&S.left>0?`<button class="sec" data-act="toggle">${S.run?'หยุดพัก':'ทำต่อ'}</button>`:`<button class="sec" data-act="prev">ย้อนกลับ</button>`}<button class="pri" data-act="next">${last?'จบการออกกำลังกาย':'ท่าถัดไป'}</button></div>`;
+ }else{
+  const sec=MV(c).reduce((a,m)=>a+(m.s||m.e||m.r*3),0);
+  v.innerHTML=`<div class="sp"></div><div class="hero ${c.img?'hasimg':''}" style="background:${c.tint}">${c.img?pic(c,'hpic',c.name):fig(c,'jack',0,c.name+' ดีใจ')}<h2>เยี่ยมมาก!</h2>${c.days?`<b class="d" style="color:var(--coralD)">${S.newDay?'บันทึกเป็นวันที่ '+S.newDay+' / '+c.days+' แล้ว':'วันนี้บันทึกไปแล้ว (วันที่ '+getDays(c).length+' / '+c.days+')'}</b>`:''}<span class="lbl">คุณทำครบ ${MV(c).length} ท่ากับ ${c.name}</span></div>
+  <div class="list"><div class="mv"><div><b class="d">${MV(c).length} ท่า</b><small>ทำครบทุกท่า</small></div><em>ประมาณ ${Math.max(1,Math.round(sec/60))} นาที</em></div><div class="mv"><div><b class="d">${done} รอบ</b><small>รวมทั้งหมดบนเครื่องนี้</small></div></div></div>
+  <div class="sp"></div><button class="pri" data-act="start">เล่นอีกรอบ</button><button class="sec" data-go="pick">เลือกตัวละครใหม่</button>`;
+ }
+}
+function load(i){const m=MV(cur())[i];S={...S,scr:'work',i,rest:false,left:m.s||0,run:!!m.s};draw()}
+function finish(){const c=cur(),L=getLog(c),t=today();L[t]={...Object.fromEntries(MV(c).map((m,i)=>[i,tgt(m)])),...(L[t]||{})};setLog(c,L);S.newDay=c.days&&markToday(c)?getDays(c).length:0;done++;try{localStorage.setItem('fithero-done',done)}catch(e){}S.scr='done';S.run=false;draw()}
+function next(){const c=cur();if(S.i>=MV(c).length-1)return finish();S={...S,rest:true,left:REST,run:true};draw()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pick){S.id=b.dataset.pick;draw();return}
+ if(b.dataset.lv){S.lv=b.dataset.lv;draw();return}
+ if(b.dataset.act!=='reset')S.confirm=false;
+ if(!b.dataset.act||!['inc','dec'].includes(b.dataset.act))S.msg='';
+ if(b.dataset.mv){S.mi=+b.dataset.mv;S.scr='move';draw();return}
+ if(b.dataset.go){S.scr=b.dataset.go;S.run=false;draw();return}
+ const a=b.dataset.act;
+ if(a==='start')load(0);
+ else if(a==='quit'){S.scr='plan';S.run=false;draw()}
+ else if(a==='toggle'){S.run=!S.run;draw()}
+ else if(a==='prev')S.i>0?load(S.i-1):(S.scr='plan',draw());
+ else if(a==='next')next();
+ else if(a==='skiprest')load(S.i+1);
+ else if(a==='more'){S.left+=10;draw()}
+ else if(a==='inc'||a==='dec'){const el=$('cnt'),st=+el.step||1;el.value=Math.max(0,Math.round(((+el.value||0)+(a==='inc'?st:-st))*10)/10)}
+ else if(a==='logmv'){const c=cur(),m=MV(c)[S.mi],val=Math.max(0,Math.round((+$('cnt').value||0)*10)/10),nd=logMove(c,S.mi,val),lg=getLog(c)[today()]||{},left=MV(c).filter((_,k)=>lg[k]==null).length;
+  S.msg=nd?`ครบ ${MV(c).length} ท่าแล้ว! บันทึกเป็นวันที่ ${nd}${c.days?' / '+c.days:''} ช่องวันนี้เป็นสีเขียวแล้ว`:left?`บันทึก${m.n} ${val} ${unit(m)} แล้ว เหลืออีก ${left} ท่า`:`บันทึก${m.n} ${val} ${unit(m)} แล้ว`;S.scr='plan';draw()}
+ else if(a==='checkin'){markToday(cur());draw()}
+ else if(a==='reset'){if(S.confirm){setDays(cur(),[]);setLog(cur(),{});S.confirm=false}else S.confirm=true;draw()}
+});
+const tick=setInterval(()=>{
+ if(S.scr!=='work'||!S.run||S.left<=0)return;
+ S.left--;
+ if(S.left<=0){S.run=false;if(S.rest)return load(S.i+1)}
+ if(S.rest||S.left<=0)draw();else{const g=$('big');if(g)g.textContent=S.left}
+},1000);
+draw();
+}
+</script>
+</body>
+</html>
